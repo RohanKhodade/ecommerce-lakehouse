@@ -1,8 +1,8 @@
 # Olist Ecommerce Lakehouse
 
-### Data Profiling
+## Data Profiling
 
-#### Dataset Profiling
+### 1. Dataset Profiling
 
 | dataset              |   total_rows |   total_columns |
 |:---------------------|-------------:|----------------:|
@@ -16,7 +16,7 @@
 | category_translation |           71 |               2 |
 | geolocation          |      1000163 |               5 |
 
-#### Column Level Profiling
+### 2. Column Level Profiling
 
 | dataset              | column                        |   null_count |   null_percentage |
 |:---------------------|:------------------------------|-------------:|------------------:|
@@ -74,7 +74,7 @@
 | geolocation          | geolocation_state             |            0 |              0    |
 
 
-#### Relationship Level Profiling
+### 3. Relationship Level Profiling
 
 | child       | parent    |   Child_row_count |   null_Key_count |   unmatched_count |
 |:------------|:----------|------------------:|-----------------:|------------------:|
@@ -83,3 +83,19 @@
 | order_items | products  |            112650 |                0 |                 0 |
 | order_items | sellers   |            112650 |                0 |                 0 |
 | payments    | orders    |            103886 |                0 |                 0 |
+
+
+### 4. Key Findings
+
+- All nine Olist datasets were profiled.
+- Five relationships were validated.
+- No NULL or unmatched foreign keys were found
+  in the five tested relationships.
+- Column-level null findings require further review.
+
+### 5. Engineering Decisions
+
+- Preserve original CSV files in the landing volume.
+- Store source records in Bronze Delta tables.
+- Perform data cleaning and validation in Silver.
+- Implement incremental ingestion in a later phase.
